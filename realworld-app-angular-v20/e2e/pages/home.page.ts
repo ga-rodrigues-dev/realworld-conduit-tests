@@ -23,12 +23,12 @@ export default class HomePage {
   }
 
   articleHeading(title: string): Locator {
-    return this.page.getByRole('heading', { name: title });
+    return this.page.getByRole('heading', { name: title, level: 1 });
   }
 
   previewForTitle(title: string): Locator {
     return this.page.locator('app-article-preview').filter({
-      has: this.page.getByRole('heading', { name: title }),
+      has: this.page.getByRole('heading', { name: title, level: 1 }),
     });
   }
 

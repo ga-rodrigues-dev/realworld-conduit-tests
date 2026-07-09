@@ -5,11 +5,15 @@ export default class SettingsPage {
   readonly emailInput: Locator;
   readonly bioInput: Locator;
   readonly updateButton: Locator;
+  readonly profileImageInput: Locator;
+  readonly profilePreview: Locator;
 
   constructor(private readonly page: Page) {
     this.emailInput = this.page.getByPlaceholder('Email');
     this.bioInput = this.page.getByPlaceholder('Short bio about you');
     this.updateButton = this.page.getByRole('button', { name: 'Update profile' });
+    this.profileImageInput = this.page.locator('input[type="file"]');
+    this.profilePreview = this.page.locator('img[alt="Profile Preview"]');
   }
 
   async goto(): Promise<void> {

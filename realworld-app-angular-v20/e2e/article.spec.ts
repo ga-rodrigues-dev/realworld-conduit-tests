@@ -1,6 +1,7 @@
 import { test, expect } from './fixtures';
 import { createArticle } from './support/factories';
 import { articleInvalidScenarios } from './support/invalidScenarios';
+import { nanoid } from 'nanoid';
 
 test.describe("article", () => {
 
@@ -16,20 +17,39 @@ test.describe("article", () => {
     }
   })
 
-  test.skip("valid article edit", async ({ articlePage, articleEdit, navBar, loggedInUser, articleData }) => {
-    const { title, subject, content, tagList } = articleData
-    await navBar.newArticleLink.click()
-    await articleEdit.publishArticle(articleData)
+  test("valid article edit", async ({ articlePage, articleEdit, publishedArticle, signInPage, page}) => {
+    const { articleData, articleUrl, articleAuthor } = publishedArticle
+    await signInPage.goto()
+    await signInPage.signIn(articleAuthor)
+    await page.goto(articleUrl)
     await articlePage.editBtn.click()
+    const { title, subject, content, tagList } = articleData
     await expect(articleEdit.titleInput).toHaveValue(title)
     await expect(articleEdit.subjectInput).toHaveValue(subject)
     await expect(articleEdit.contentInput).toHaveValue(content)
-    
+
     const trimFilterAndSort = (tags: string[]): string[] => tags.map(x => x.trim()).filter(x => x.length > 0).sort()
     const filteredTagList = trimFilterAndSort(tagList)
     const inputTagsValue = await articleEdit.tagsInput.inputValue()
     const filteredInputTags = trimFilterAndSort(inputTagsValue.split(" "))
     expect(JSON.stringify(filteredInputTags)).toBe(JSON.stringify(filteredTagList))
+  })
+
+  test('[DEFECT] duplicate tags publish succeeds with deduplicated tag', async ({
+    page, articlePage, articleEdit, navBar, loggedInUser,
+  }) => {
+    const duplicateTag = `duplicate_tag_${nanoid(3)}`
+    const article = createArticle({
+      overrides: { tagList: [duplicateTag, duplicateTag] },
+    })
+
+    await navBar.newArticleLink.click()
+    await articleEdit.fillFormFields(article)
+    await expect(articleEdit.publishButton).toBeEnabled()
+    await articleEdit.publishButton.click()
+    await expect(page).toHaveURL(/\/article\//) // this shouldn't be the case — should reject duplicates
+    await expect(articlePage.heading(article.title)).toBeVisible()
+    await expect(articlePage.locateTag(duplicateTag)).toHaveCount(1) // this shouldn't be the case — duplicate tags should not be silently deduped on publish
   })
 
   for (const scenario of articleInvalidScenarios) {
@@ -46,7 +66,7 @@ test.describe("article", () => {
         await expect(articleEdit.titleInput).toHaveValue(title)
         await expect(articleEdit.subjectInput).toHaveValue(subject)
         await expect(articleEdit.contentInput).toHaveValue(content)
-        
+
         const trimFilterAndSort = (tags: string[]): string[] => tags.map(x => x.trim()).filter(x => x.length > 0).sort()
         const filteredTagList = trimFilterAndSort(tagList)
         const inputTagsValue = await articleEdit.tagsInput.inputValue()

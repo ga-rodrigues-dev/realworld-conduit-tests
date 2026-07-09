@@ -9,7 +9,7 @@ export default class ProfilePage {
   constructor(private readonly page: Page) {
     this.myArticlesTab = this.page.getByText('My Articles', { exact: true });
     this.favoritedArticlesTab = this.page.getByText('Favorited Articles', { exact: true });
-    this.followButton = this.page.getByRole('button', { name: /Follow/ });
+    this.followButton = this.page.getByRole('button', { name: /Follow|Unfollow/ });
   }
 
   async goto(username: string): Promise<void> {

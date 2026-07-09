@@ -20,11 +20,9 @@ test.describe("auth", () => {
     await expect(page.getByRole("alert")).toContainText("Invalid credentials")
   })
 
-  test("logged in user can logout", async ({ page, signUpPage, navBar, user }) => {
-    await signUpPage.goto()
-    await signUpPage.signUp(user)
+  test("logged in user can logout", async ({ page, navBar, loggedInUser }) => {
     await navBar.signOutButton.click()
-    await expect(page.locator('nav')).not.toContainText(user.username)
+    await expect(page.locator('nav')).not.toContainText(loggedInUser.username)
 
   })
 

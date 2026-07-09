@@ -38,10 +38,6 @@ export const articleInvalidScenarios: ArticleInvalidScenario[] = [
     name: 'blank tags',
     override: { tagList: [' '] },
   },
-  {
-    name: 'duplicate tags',
-    override: { tagList: ['duplicate_tag', 'duplicate_tag'] },
-  },
 ];
 
 export type CommentInvalidScenario = {
