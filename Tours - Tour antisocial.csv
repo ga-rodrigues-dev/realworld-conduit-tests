@@ -1,0 +1,20 @@
+Passo,Ação,Defeito?,Descrição
+1,Tentar cadastrar usuário com e-mail inválido,Não,
+2,Cadastrar com senha vazia,Não,
+3,Cadastrar com username com espaços,Sim,funciona sem problemas
+4,Cadastrar com username existente,Sim,
+5,Cadastrar com email existente,Sim,
+4,Tentar fazer login com credenciais erradas,Não,
+5,Publicar artigo sem título,Sim,"Não permite, mas nenhum aviso é dado"
+6,Publicar artigo sem assunto,Sim,"Não permite, mas nenhum aviso é dado"
+7,Publicar artigo sem contéudo,Sim,"Não permite, mas nenhum aviso é dado"
+8,Publicar artigo sem tag,Sim,"Não permite, mas nenhum aviso é dado (acredito que faria sentido permitir)"
+6,Publicar artigo com título gigante,Sim,"Não permite, mas erro genérico ""Something went wrong. Please try again"""
+7,Publicar artigo com assunto gigante,Sim,"Não permite, mas erro genérico ""Something went wrong. Please try again"""
+7,Publicar artigo com contéudo gigante,Sim,"Permite, mas texto não carrega na pagina e trava o navegador"
+8,Comentar em artigo com texto vazio,Não,
+9,Adicionar comentário muito longo,Sim,Permite aparentemente sem limites
+10,Adicionar a mesma tag duas vezes no artigo,Não,
+11,Favoritar um artigo sem estar logado,Não,Leva para tela de login
+12,Acessar URL de perfil inexistente,Sim,leva a uma tela de loading… infinita
+13,Seguir usuário deslogado,Sim,"Botão apenas alterna rapido para o estado ""seguindo"" e depois volta ao estado ""seguir"""

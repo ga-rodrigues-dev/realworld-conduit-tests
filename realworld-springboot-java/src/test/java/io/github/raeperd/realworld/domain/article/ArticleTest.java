@@ -81,19 +81,6 @@ class ArticleTest {
         assertThat(article).isEqualTo(article).hasSameHashCodeAs(article);
     }
 
-//    @Test
-//    void when_article_author_deletes_article_comment_from_other_user_expect_success(@Mock User otherUser) throws NoSuchFieldException, IllegalAccessException {
-//        var article = new Article(author, contents);
-//        var comment = article.addComment(otherUser, "comment");
-//
-//        var idField = comment.getClass().getDeclaredField("id");
-//        idField.setAccessible(true);
-//        idField.set(comment, 1L);
-//
-//        article.removeCommentByUser(author, comment.getId());
-//        assertThat(article.getComments()).isEmpty();
-//    }
-
     @Test
     void when_article_author_deletes_own_comment_expect_success() throws NoSuchFieldException, IllegalAccessException {
         var article = new Article(author, contents);

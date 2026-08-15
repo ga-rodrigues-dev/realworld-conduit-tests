@@ -1,5 +1,6 @@
 import type { Page, Locator } from '@playwright/test';
 import { User } from '../support/factories';
+import { waitForAuthenticatedShell } from '../support/helper';
 import { routes } from '../support/routes';
 
 
@@ -37,6 +38,7 @@ export default class SignInPage {
     await this.signInBtn.click()
 
     await this.page.waitForURL(routes.home)
+    await waitForAuthenticatedShell(this.page, user.username)
 
   }
 

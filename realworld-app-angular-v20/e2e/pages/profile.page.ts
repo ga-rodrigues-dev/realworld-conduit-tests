@@ -24,7 +24,15 @@ export default class ProfilePage {
     return this.page.getByText(bio, { exact: true });
   }
 
+  profileImage(): Locator {
+    return this.page.locator('.profile-page img').first();
+  }
+
   loadingState(): Locator {
     return this.page.getByText('Loading...');
+  }
+
+  articleHeading(title: string): Locator {
+    return this.page.getByRole('heading', { name: title, level: 1 });
   }
 }

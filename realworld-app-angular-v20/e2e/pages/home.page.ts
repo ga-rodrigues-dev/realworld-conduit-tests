@@ -39,4 +39,17 @@ export default class HomePage {
   feedFavoriteButton(title: string): Locator {
     return this.previewForTitle(title).getByRole('button', { name: /Toggle favorite/ });
   }
+
+  async waitForFeedLoaded(): Promise<void> {
+    await this.page.getByText('Loading articles...').waitFor({ state: 'hidden', timeout: 15_000 }).catch(() => {});
+  }
+
+  async ensureArticleVisibleOnFeed(title: string, tag?: string): Promise<void> {
+    await this.waitForFeedLoaded();
+    const heading = this.articleHeading(title);
+    if (await heading.isVisible().catch(() => false)) return;
+    // Paginação do global feed (limit=10): se o artigo não está na 1ª página, filtra por tag única do fixture.
+    if (tag) await this.clickTag(tag);
+    await heading.waitFor({ state: 'visible', timeout: 15_000 });
+  }
 }

@@ -20,7 +20,7 @@ export default class ArticlePage {
         this.commentInput = this.page.getByPlaceholder('Write a comment');
         this.commentSection = this.page.locator('app-comment-list');
         this.commentCards = this.commentSection.locator('div > div');
-        this.followBtn = this.page.getByRole('button', { name: 'Follow' });
+        this.followBtn = this.page.getByRole('button').filter({ hasText: /^\s*Follow\b/ });
         this.favoriteBtn = this.page.locator('button:has(i.ion-heart)');
     }
 
@@ -60,6 +60,24 @@ export default class ArticlePage {
 
         return this.page.getByRole('main').getByText(name, { exact: true })
 
+    }
+
+    authorFollowButton(): Locator {
+        return this.page.getByRole('button').filter({ hasText: /^\s*(Follow|Unfollow)\b/ });
+    }
+
+    articleBody(): Locator {
+        return this.page.locator('.article-page .whitespace-pre-wrap');
+    }
+
+    async waitForLoaded(title: string, bodySnippet?: string): Promise<void> {
+        await this.page.locator('.article-page').waitFor({ state: 'visible' });
+        await this.page.locator('.animate-spin').waitFor({ state: 'hidden' }).catch(() => {});
+        await expect(this.heading(title)).toBeVisible();
+        if (bodySnippet) {
+            await expect(this.articleBody()).toContainText(bodySnippet);
+        }
+        await expect(this.commentInput).toBeVisible();
     }
 
 

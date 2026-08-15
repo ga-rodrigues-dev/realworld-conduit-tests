@@ -1,0 +1,19 @@
+Passo,Ação,Defeito?,Descrição
+1,Criar conta,Não,
+2,Criar post,Não,
+3,Acessar global feed,Não,
+4,"Criar outra conta, seguir a primeira conta através do post e checar ""Your feed"" ",Sim,"Nenhum post aparece, mesmo se o primeiro usar postar outra coisa"
+5,Acessar post do global feed,Não,
+6,Curtir posts da própria conta ou outras no feed,Sim,Nada acontece
+7,Curtir posts na tela do post,Não,"Funciona e post passa aparecer no feed para posts de outros usuários, posts do mesmo usuário não tem a opção de dar like/seguir"
+8,Desfazer o like já feito,Sim,Comportamento muito estranho numero de likes aumenta e depois diminue para os negativos conforme clicks são realizados
+9,Comentar em posts,Não,
+10,Apagar comentários feitos em post de outro usuário,Sim,Nada acontece
+11,Apagar comentários feitos em posts próprios,Não,
+12,Apagar post,Sim,"Post apaga corretamente, mas as tags persistem"
+13,Acessar próprio perfil,Não,
+14,Checar posts favoritos,Não,
+15,Acessar perfil de outro usuário,Sim,"Percebi um comportamento muito estranho entre o follow do post e o perfil. Quando você segue um usuário ou deixa de segui-lo pelo botão do post essas mudanças refletem no perfil também. Porém, seguir no perfil não faz com apareça que estamos seguindo o usuário no post, porém dar unfollow pelo perfil faz com esse unfollow reflita no post. "
+16,Modificar a descrição do próprio perfil,Não,
+17,Modificar a foto do próprio perfil,Sim,"Nada acontece ao clicar Update profile, não há aviso ou mudança de página"
+18,Selecionar tag para filtrar posts,Sim,"Filtro funciona, mas não indicativo de que filtro está selecionado e não há maneira simples de desselecionar o fitro"
