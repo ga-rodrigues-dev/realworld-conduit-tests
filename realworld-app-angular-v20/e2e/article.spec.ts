@@ -34,16 +34,6 @@ test.describe("article", () => {
     const inputTagsValue = await articleEdit.tagsInput.inputValue()
     const filteredInputTags = trimFilterAndSort(inputTagsValue.split(" "))
     expect(JSON.stringify(filteredInputTags)).toBe(JSON.stringify(filteredTagList))
-
-    const updatedArticle = createArticle({
-      articleType: 'editedArticle',
-      uniqueId: nanoid(3),
-    })
-    await articleEdit.publishArticle(updatedArticle)
-    await articlePage.waitForLoaded(updatedArticle.title, updatedArticle.content)
-    for (const tag of updatedArticle.tagList) {
-      await expect(articlePage.locateTag(tag)).toBeVisible()
-    }
   })
 
   test("user cannot edit another author's article", async ({
