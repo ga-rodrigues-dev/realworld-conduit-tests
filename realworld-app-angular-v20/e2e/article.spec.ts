@@ -1,7 +1,8 @@
 import { test, expect } from './fixtures';
-import { createArticle } from './support/factories';
+import { createArticle, createUser } from './support/factories';
 import { articleInvalidScenarios } from './support/invalidScenarios';
 import { nanoid } from 'nanoid';
+import { routes } from './support/routes';
 
 test.describe("article", () => {
 
@@ -33,6 +34,21 @@ test.describe("article", () => {
     const inputTagsValue = await articleEdit.tagsInput.inputValue()
     const filteredInputTags = trimFilterAndSort(inputTagsValue.split(" "))
     expect(JSON.stringify(filteredInputTags)).toBe(JSON.stringify(filteredTagList))
+  })
+
+  test("user cannot edit another author's article", async ({
+    articleEdit, page, publishedArticle, signUpPage,
+  }) => {
+    const { articleUrl } = publishedArticle
+    const otherUser = createUser({ userType: 'nonAuthor' })
+    const slug = new URL(articleUrl).pathname.split('/').pop()!
+
+    await signUpPage.goto()
+    await signUpPage.signUp(otherUser)
+    await articleEdit.gotoSlug(slug)
+
+    await expect(page).toHaveURL(routes.home)
+    await expect(articleEdit.titleInput).not.toBeVisible()
   })
 
   test('[DEFECT] duplicate tags publish succeeds with deduplicated tag', async ({
